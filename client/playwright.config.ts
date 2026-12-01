@@ -22,12 +22,11 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  // 啟動開發伺服器以進行測試
-  // webServer: {
-  //   command: 'npm run dev',
-  //   url: 'http://localhost:3010',
-  //   reuseExistingServer: !process.env.CI,
-  //   stdout: 'pipe',
-  //   stderr: 'pipe',
-  // },
+  // 啟動開發伺服器以進行測試；本機已有 dev server 就直接沿用
+  webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:3010',
+    reuseExistingServer: true,
+    timeout: 120000,
+  },
 });
