@@ -8,7 +8,7 @@
 
 > 下方各里程碑是 v1.13～v1.16 的歷史紀錄；v1.17 之後的詳細內容見 `client/CHANGELOG.md`。
 
-**App 版本**：iOS v1.20.0（build 26）2026-10-29 已送審（互動事件、匿名帳號灌水修正、分享網址、依賴升級）；v1.19.0（build 25）為目前上線版，含分季收藏（v1.17）、churn-rescue 通知階梯（v1.18）、分享「Saved 假成功」修復與 AI 建議改寫（v1.19）。Android 技術落地完成，Play 送審素材備妥於 `docs/play-store-assets/`，等 Tu 在 Play Console 操作。
+**App 版本**：iOS v1.23.0（build 29）2026-12-01 已送審（搜尋頁底部列貼底／年份不斷行／提示文字 i18n、Gemini 備援改 gemini-3.5-flash-lite、ops 報表排除清單；**首個以 Next 15 打包的 iOS 版**，Android 這版未打包）。以下為更早的紀錄：iOS v1.20.0（build 26）2026-10-29 已送審（互動事件、匿名帳號灌水修正、分享網址、依賴升級）；v1.19.0（build 25）為目前上線版，含分季收藏（v1.17）、churn-rescue 通知階梯（v1.18）、分享「Saved 假成功」修復與 AI 建議改寫（v1.19）。Android 技術落地完成，Play 送審素材備妥於 `docs/play-store-assets/`，等 Tu 在 Play Console 操作。
 
 **營運觀測（2026-10-27 完成）**：Supabase keepalive（GitHub Actions 每日）、UptimeRobot 6 個監控、Looker Studio 報表（成長／AI 與成本／啟用與留存／活躍／互動／健康）。2026-10-29 起記錄 App／網頁互動事件，並修正匿名帳號灌水。入口與維護見 [`docs/OPS_DASHBOARD.md`](OPS_DASHBOARD.md)。
 
