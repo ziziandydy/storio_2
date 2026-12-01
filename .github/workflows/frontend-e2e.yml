@@ -46,6 +46,8 @@ jobs:
       - name: Build static export (dummy env)
         run: npx next build
         env:
+          # 字型改用離線假回應（見該檔註解），避免 Google Fonts 在 runner 上回傳異常格式導致建置失敗
+          NEXT_FONT_GOOGLE_MOCKED_RESPONSES: ${{ github.workspace }}/client/e2e-ci/google-fonts-mock.js
           NEXT_PUBLIC_API_URL: http://127.0.0.1:8010
           NEXT_PUBLIC_SUPABASE_URL: https://dummy.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
