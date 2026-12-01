@@ -42,7 +42,7 @@
 | P3 | 觀察 keepalive 有效性 | keepalive 只讀；若收到 Supabase「即將暫停」警告信，補寫入（做法見維運手冊） |
 | P3 | 監控成本複查 | 約 2026-11-24 到 Railway Usage 頁確認監控沒有讓用量明顯增加 |
 | 決策 | 預設語言維持 `zh-TW`（2026-11-30，Tu 決定不改） | `useTranslation`（`client/src/hooks/useTranslation.ts`）以 `useState('zh-TW')` 起始，`useEffect` 才依設定或 `navigator.language` 切換，所以英文使用者每頁初次 render 會是中文、約一幀後切成英文（全站共用機制，搜尋頁空狀態在 QA 時量到；**肉眼是否看得見未實測**）。評估過的方案：改預設 `en-US`（只是把閃爍換邊給中文使用者）、`useEffect` 改 `useLayoutEffect`（paint 前同步切換，兩種語言都不閃，一行改動但是全站共用 hook）、初始值直接讀 `navigator.language`（靜態匯出會 hydration mismatch，不採用）。**決定不動**；日後若有人回報英文版閃中文，優先試 `useLayoutEffect`。 |
-| P2 | 修好 Playwright e2e（`client/tests/`） | 2026-11-30 Tu 決定要修。現況：未進 CI、落後多版（見 `CLAUDE.md` 測試規範）；`playwright.config.ts` 的 `webServer` 被註解、固定 port 3010。目的：把 jsdom 測不到的版面類驗證固定下來——底部控制列貼底且無海報透出（含 `--sa-bottom` 模擬）、卡片年份不斷行、最後一排不被控制列遮住、中英文提示文字。2026-11-30 QA 用過的做法：以 `page.route` 攔截 `/api/v1/search/**` 回假資料、用 `addStyleTag` 覆蓋 `--sa-bottom`、`channel: 'chrome'` 啟動（本機 Playwright 瀏覽器版本與套件不符）；像素檢查（洋紅海報＋底部 34px 條）可證明無縫隙。localStorage 語言設定 key 是 `storio-settings-storage`。 |
+| ✅ | 修好 Playwright e2e 並接 CI（2026-12-01 完成，PR #6） | 現有 spec 修復（搜尋輸入框 9 個 input 的選擇器、新手學習卡 localStorage key `storio_onboarding_seen`）、重啟 `monthly_sharing`、刪除永遠通過的 `stats.spec`、新增 `search_layout.spec`（底部列貼底含像素檢查、年份不斷行、最後一排不被遮、中英提示）。CI：`frontend-e2e.yml`（`ubuntu-24.04`，因 Playwright 1.58 不支援 26.04；離線假字型）。**待辦**：vitest 與 `next lint` 尚未進 CI；`HomeStats` 沒有 e2e；e2e 的 Share/Download 與模板切換因需 Puppeteer 服務而未涵蓋（vitest 有測）。
 
 ---
 
