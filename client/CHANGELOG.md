@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.23.0](https://github.com/ziziandydy/storio_2/compare/v1.22.0...v1.23.0) (2026-12-01)
+
+
+### 新功能 (Features)
+
+* **marketing:** App Store 截圖 v2 產線——iPhone 動態島／Duo 外內螢幕各 9 張、中英各一套，全用虛構作品與真實 App 畫面 ([e29de92](https://github.com/ziziandydy/storio_2/commit/e29de9266fa8e7df38bdba0459ef55fd259a3378))
+* **ops:** 營運報表排除清單（排除站長自己、Apple 審核與測試帳號） ([32ec041](https://github.com/ziziandydy/storio_2/commit/32ec04125af4e6ab06a4d9e19150874b65c323c8))
+
+
+### Bug 修復 (Bug Fixes)
+
+* Gemini 備援與每日推薦、搜尋意圖改用 gemini-3.5-flash-lite（2.5-flash 於 2026-12-01 棄用） ([b624287](https://github.com/ziziandydy/storio_2/commit/b6242873036dc7d6f9c97b22c62debf87f2aed66))
+* **search:** 底部控制列貼齊螢幕底、年份不斷行、提示文字走 i18n ([de69c5a](https://github.com/ziziandydy/storio_2/commit/de69c5a12f3f71460ffb2845ca1bfe5ed29e7968))
+
 ## [1.22.0](https://github.com/ziziandydy/storio_2/compare/v1.21.0...v1.22.0) (2026-11-12)
 
 
