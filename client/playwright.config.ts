@@ -22,11 +22,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  // 啟動開發伺服器以進行測試；本機已有 dev server 就直接沿用
+  // 本機：啟動（或沿用）dev server。
+  // CI：專案是 output: 'export'（不能用 next start），改為伺服 CI 先建好的靜態輸出 out/。
   webServer: {
-    command: 'npm run dev',
+    command: process.env.CI ? 'npx --yes serve@14 out -l 3010 --no-clipboard' : 'npm run dev',
     url: 'http://localhost:3010',
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     timeout: 120000,
   },
 });

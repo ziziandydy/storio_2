@@ -1,0 +1,67 @@
+name: Frontend E2E
+
+# 前端 Playwright e2e：push 到 main 與 PR 且 client/** 變更時執行。
+# 專案是 output: 'export'（不能用 next start），所以先 next build 產生靜態輸出 out/，
+# 再由 playwright.config.ts 的 webServer（CI 模式）用 serve 伺服。
+# 測試全程以 page.route 攔截 API，不需要真實後端或 Supabase；
+# 建置用 dummy env，避免 CI 打到正式的 Railway／Supabase。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - '.github/workflows/frontend-e2e.yml'
+  pull_request:
+    paths:
+      - 'client/**'
+      - '.github/workflows/frontend-e2e.yml'
+
+jobs:
+  e2e:
+    # 固定 24.04：ubuntu-latest 已指向 26.04，Playwright 1.58 尚不支援該系統（install --with-deps 會失敗）
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: client
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build static export (dummy env)
+        run: npx next build
+        env:
+          # 字型改用離線假回應（見該檔註解），避免 Google Fonts 在 runner 上回傳異常格式導致建置失敗
+          NEXT_FONT_GOOGLE_MOCKED_RESPONSES: ${{ github.workspace }}/client/e2e-ci/google-fonts-mock.js
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:8010
+          NEXT_PUBLIC_SUPABASE_URL: https://dummy.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
+          NEXT_PUBLIC_SITE_URL: http://localhost:3010
+
+      - name: Run Playwright tests
+        run: npx playwright test
+        env:
+          CI: 'true'
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: client/test-results
+          retention-days: 7
