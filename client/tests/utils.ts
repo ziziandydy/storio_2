@@ -9,6 +9,8 @@ export async function setupE2EContext(page: Page) {
         window.sessionStorage.setItem('hasSeenSplash', 'true');
         window.sessionStorage.setItem('hasSeenOnboarding', 'true');
         window.localStorage.setItem('E2E_TEST', 'true');
+        // 首次使用功能學習卡（OnboardingGuideModal）改用 localStorage 控制，不關掉會蓋住整個首頁
+        window.localStorage.setItem('storio_onboarding_seen', 'true');
     });
 }
 

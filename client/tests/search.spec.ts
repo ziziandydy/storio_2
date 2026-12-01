@@ -42,7 +42,7 @@ test.describe('Search Page Integration', () => {
     await page.goto('/search');
 
     // 3. Type in Search Box
-    const input = page.locator('input[type="text"]');
+    const input = page.locator('input[type="text"]:not([disabled])');
     await input.fill('Dune');
     await input.press('Enter');
 
@@ -75,7 +75,7 @@ test.describe('Search Page Integration', () => {
 
     await page.goto('/search');
 
-    const input = page.locator('input[type="text"]');
+    const input = page.locator('input[type="text"]:not([disabled])');
     await input.fill('Nothing');
     await input.press('Enter');
 

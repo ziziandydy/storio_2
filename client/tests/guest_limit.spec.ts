@@ -80,7 +80,7 @@ test.describe('Guest Limit Enforcement', () => {
     // Start Flow
     await page.goto('/search');
 
-    const input = page.locator('input[type="text"]');
+    const input = page.locator('input[type="text"]:not([disabled])');
     await input.fill('LimitTest');
     await input.press('Enter');
 
