@@ -1,14 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { setupE2EContext } from './utils';
 
 
-test.describe.skip('Monthly Sharing Flow', () => {
+// 用「現在」的時間，確保行事曆一定有當月
+const NOW_ISO = new Date().toISOString();
+
+test.describe('Monthly Sharing Flow', () => {
     // Use a user ID that we assume exists or the test e2e user
     const USER_ID = 'e2e-user';
 
     test.beforeEach(async ({ page, context }) => {
-        // Top-Level Mock for E2E
+        // 繞過 splash／新手學習卡，並以 E2E_TEST 旗標跳過 Supabase 驗證
+        await setupE2EContext(page);
+        // 館藏頁預設是列表檢視；月分享鈕在行事曆檢視
         await page.addInitScript(() => {
-            window.localStorage.setItem('E2E_TEST', 'true');
+            window.localStorage.setItem('storio-view-storage', JSON.stringify({ state: { currentView: 'calendar' }, version: 0 }));
         });
 
         // Auth bypass inside tests (simplified for demonstration)
@@ -32,10 +38,11 @@ test.describe.skip('Monthly Sharing Flow', () => {
                 body: JSON.stringify([
                     {
                         id: 'fake-id',
+                        external_id: 'fake-ext-id',
                         title: 'Fake Movie',
                         media_type: 'movie',
                         poster_path: '/fake-image.jpg',
-                        created_at: '2026-02-15T10:00:00Z',
+                        created_at: NOW_ISO,
                         user_id: USER_ID
                     }
                 ])
@@ -55,7 +62,7 @@ test.describe.skip('Monthly Sharing Flow', () => {
                             title: 'Fake Movie',
                             media_type: 'movie',
                             poster_path: '/fake-image.jpg',
-                            created_at: '2026-02-15T10:00:00Z'
+                            created_at: NOW_ISO
                         }
                     ]
                 })
@@ -78,12 +85,8 @@ test.describe.skip('Monthly Sharing Flow', () => {
         // Verify one of the templates "Calendar" is a button
         await expect(page.getByRole('button', { name: /Calendar|行事曆/i })).toBeVisible();
 
-        // Click Collage template
-        await page.getByRole('button', { name: /Collage|海報牆/i }).click();
-
-        // Ensure the Share/Download buttons are present
-        const downloadButton = page.locator('button:has(.lucide-download)');
-        await expect(downloadButton).toBeVisible();
+        // 不點模板、不驗 Share/Download：開啟後會呼叫分享圖渲染服務（Puppeteer）並顯示處理中遮罩，
+        // 本測試不啟動該服務；渲染流程由 vitest 的 MonthlyRecapModal 測試涵蓋。
 
         // Close the modal
         const closeBtn = page.locator('button:has(.lucide-x)');
