@@ -137,6 +137,8 @@ export const translations = {
     search: {
       placeholder: 'Explore movies, books, TV shows...',
       noResults: 'No results found',
+      emptyTitle: 'Find the stories here',
+      modeHint: 'Swipe or tap the edge to switch search mode',
       tabs: {
         all: 'All',
         movies: 'Movies',
@@ -536,6 +538,8 @@ export const translations = {
     search: {
       placeholder: '探索電影、書籍、影集...',
       noResults: '找不到相關結果',
+      emptyTitle: '在這裡尋找故事',
+      modeHint: '滑動或點擊邊緣切換搜尋模式',
       tabs: {
         all: '全部',
         movies: '電影',

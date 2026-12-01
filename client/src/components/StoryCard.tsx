@@ -144,7 +144,7 @@ const StoryCard: React.FC<StoryCardProps> = ({
             </span>
             <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${typeColor} drop-shadow-md flex items-center`}>
               {typeLabel}
-              {year && <span className="text-white/40 ml-1.5 font-medium tracking-normal">({t.collection.card.released} {year})</span>}
+              {year && <span className="text-white/40 ml-1.5 font-medium tracking-normal whitespace-nowrap">· {year}</span>}
             </span>
           </div>
           <h3 className="text-sm font-bold text-white leading-tight line-clamp-2 drop-shadow-md font-sans">

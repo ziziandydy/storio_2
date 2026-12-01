@@ -386,7 +386,7 @@ function SearchContent() {
             </div>
 
             <h2 className="text-3xl font-serif text-white/40 tracking-wide font-bold">
-              Find the stories here
+              {t.search.emptyTitle}
             </h2>
           </div>
         )}
@@ -418,7 +418,7 @@ function SearchContent() {
       </main>
 
       {/* Sticky Bottom Search Controls */}
-      <div className="fixed bottom-[var(--sa-bottom)] left-0 right-0 z-40 px-6 pb-8 pt-20 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d] via-65% to-transparent pointer-events-none">
+      <div className="fixed bottom-0 left-0 right-0 z-40 px-6 pb-[calc(2rem+var(--sa-bottom))] pt-20 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d] via-65% to-transparent pointer-events-none">
         <div className="max-w-md mx-auto flex flex-col gap-4 pointer-events-auto">
           {/* Segmented Control */}
           <div className="w-full bg-folio-card/80 backdrop-blur-xl p-1 rounded-full border border-white/10 flex relative overflow-hidden shadow-2xl">
@@ -607,7 +607,7 @@ function SearchContent() {
 
             </div>
           </div>
-          <p className="text-[10px] text-zinc-600 text-center -mt-2 mb-2 pointer-events-none">滑動或點擊邊緣切換搜尋模式</p>
+          <p className="text-[10px] text-zinc-600 text-center -mt-2 mb-2 pointer-events-none">{t.search.modeHint}</p>
         </div>
       </div>
 
